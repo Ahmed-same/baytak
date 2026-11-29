@@ -83,3 +83,5 @@ document.addEventListener('DOMContentLoaded', () => {
   initNav(); watchForms(); applySettings();
   loadSettings().then(applySettings);
 });
+
+window.addEventListener('error', e => { try{ if(!document.querySelector('header.nav') && !document.getElementById('lg')){ const d=document.createElement('div'); d.id='lg'; d.style.cssText='padding:40px 20px;text-align:center;font-family:sans-serif'; d.innerHTML='<p>حصلت مشكلة في التحميل.</p><p><button onclick="(async()=>{try{const k=await caches.keys();await Promise.all(k.map(x=>caches.delete(x)));const r=await navigator.serviceWorker.getRegistrations();await Promise.all(r.map(x=>x.unregister()))}catch(_){}location.reload()})()" style="padding:10px 22px;border-radius:12px;border:0;background:#2f6b6a;color:#fff;font-size:1rem">إعادة المحاولة</button></p>'; document.body.appendChild(d);} }catch(_){} });

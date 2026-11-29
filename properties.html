@@ -8,8 +8,8 @@
 <link rel="canonical" href="https://ahmed-same.github.io/baytak/properties.html">
 <meta name="theme-color" content="#2f6b6a"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data: https://tnzudztygcdvixctosel.supabase.co; connect-src 'self' https://tnzudztygcdvixctosel.supabase.co; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; script-src 'self' 'unsafe-inline'; object-src 'none'; base-uri 'self'">
 <link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="img/icon-192.png">
-<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet" media="print" onload="this.media='all'"><noscript><link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet"></noscript>
+<link rel="stylesheet" href="style.css?v=6">
 </head>
 <body>
 <div id="site-header"></div>
@@ -29,7 +29,7 @@
 </div>
 </main>
 <div id="site-footer"></div>
-<script src="config.js"></script><script src="data.js"></script><script src="app.js"></script>
+<script src="config.js?v=6"></script><script src="data.js?v=6"></script><script src="app.js?v=6"></script>
 <script>
 Object.entries(TYPES).forEach(([k,v])=>type.insertAdjacentHTML('beforeend',`<option value="${esc(k)}">${esc(v)}</option>`));
 AREAS.forEach(a=>area.insertAdjacentHTML('beforeend',`<option>${esc(a)}</option>`));

@@ -23,8 +23,7 @@ for(const p of props){
     .replace(/<meta name="description" content=".*?">/, `<meta name="description" content="${esc(desc)}">`)
     .replace(/<link rel="canonical" href=".*?">/, `<link rel="canonical" href="${url}">`)
     .replace('<!--HEAD-->', head).replace('<!--PRE-->', pre)
-    .replace('href="manifest.webmanifest"', 'href="../manifest.webmanifest"').replace('href="img/icon-192.png"', 'href="../img/icon-192.png"').replace('href="style.css"', 'href="../style.css"')
-    .replace('<script src="config.js"></script><script src="data.js"></script><script src="app.js"></script>', `<script src="../config.js"></script><script src="../data.js"></script><script src="../app.js"></script><script>window.PROP_ID=${JSON.stringify(p.id)};</script>`);
+    .replace('href="manifest.webmanifest"', 'href="../manifest.webmanifest"').replace('href="img/icon-192.png"', 'href="../img/icon-192.png"').replace(/(href|src)="(style\.css|config\.js|data\.js|app\.js)/g, '$1="../$2').replace(/(<script src="\.\.\/app\.js[^>]*><\/script>)/, `$1<script>window.PROP_ID=${JSON.stringify(p.id)};</script>`);
   fs.writeFileSync(`p/${p.id}.html`, h);
 }
 const day = d => new Date(d || Date.now()).toISOString().slice(0, 10);

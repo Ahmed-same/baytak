@@ -15,8 +15,8 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data: https://tnzudztygcdvixctosel.supabase.co; connect-src 'self' https://tnzudztygcdvixctosel.supabase.co; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; script-src 'self' 'unsafe-inline'; object-src 'none'; base-uri 'self'">
 <link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="img/icon-192.png"><link rel="apple-touch-icon" href="img/icon-192.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet" media="print" onload="this.media='all'"><noscript><link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet"></noscript>
+<link rel="stylesheet" href="style.css?v=6">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"RealEstateAgent","name":"بيتك اللي نفسك فيه","url":"https://ahmed-same.github.io/baytak/","image":"https://ahmed-same.github.io/baytak/img/og.jpg","description":"شركة عقارات للبيع والإيجار في القاهرة والساحل الشمالي","areaServed":["القاهرة","الجيزة","الساحل الشمالي"],"address":{"@type":"PostalAddress","addressLocality":"القاهرة","addressCountry":"EG"}}</script>
 </head>
 <body>
@@ -56,7 +56,7 @@
 <div class="panel"><h3 style="color:var(--teal)">بنخدم مين؟</h3><p style="color:var(--muted);margin:8px 0 14px">مشترين، مستأجرين، وأصحاب عقارات عايزين يبيعوا أو يأجروا.</p><p><span data-ic="pin"></span> القاهرة، مصر</p><p><a data-phone href="#" dir="ltr"></a></p><p><a class="btn wa" data-wa href="#" target="_blank" rel="noopener">راسلنا على واتساب</a></p></div></div></div></section>
 </main>
 <div id="site-footer"></div>
-<script src="config.js"></script><script src="data.js"></script><script src="app.js"></script>
+<script src="config.js?v=6"></script><script src="data.js?v=6"></script><script src="app.js?v=6"></script>
 <script>
 AREAS.forEach(a=>areaSel.insertAdjacentHTML('beforeend',`<option>${esc(a)}</option>`));
 function boot(){featured.innerHTML='<div class="empty">جاري التحميل...</div>';loadProps().then(list=>{const av=list.filter(p=>p.status==='available');st1.textContent=num(av.length);
