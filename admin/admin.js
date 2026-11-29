@@ -73,7 +73,7 @@ function openForm(p, dup){
   editing = p && !dup ? p.id : null; $('mt').textContent = editing ? 'تعديل عقار' : (dup ? 'نسخ عقار' : 'إضافة عقار');
   const f = $('pf'); f.reset(); $('pmsg').className = 'full msg'; $('up').textContent = '';
   const v = p || {purpose:'sale', type:'apartment', status:'available', bedrooms:2, bathrooms:1};
-  ['title','purpose','type','price','area_name','address','bedrooms','bathrooms','size_sqm','status','description'].forEach(k => { if(f[k]) f[k].value = v[k] ?? ''; });
+  ['title','purpose','type','price','area_name','address','bedrooms','bathrooms','size_sqm','floor','finishing','payment_terms','status','description'].forEach(k => { if(f[k]) f[k].value = v[k] ?? ''; });
   if(dup) f.title.value = v.title + ' (نسخة)';
   f.featured.checked = !!v.featured; curImgs = [...(v.images || [])]; origImgs = editing ? [...curImgs] : []; drawImgs(); $('mb').classList.add('open'); f.title.focus();
 }
@@ -105,7 +105,7 @@ $('pf').addEventListener('submit', e => { e.preventDefault(); if(busy) return; g
   const price = +f.price.value, size = +f.size_sqm.value;
   if(!(price > 0) || !(size > 0)){ m.className = 'full msg err'; m.textContent = 'السعر والمساحة لازم يكونوا أكبر من صفر.'; return; }
   if(curImgs.length > 15){ m.className = 'full msg err'; m.textContent = 'أقصى عدد صور 15.'; return; }
-  const body = {title: f.title.value.trim(), purpose: f.purpose.value, type: f.type.value, price, area_name: f.area_name.value.trim(), address: f.address.value.trim(), bedrooms: +f.bedrooms.value || 0, bathrooms: +f.bathrooms.value || 0, size_sqm: size, status: f.status.value, description: f.description.value.trim(), featured: f.featured.checked, images: curImgs};
+  const body = {title: f.title.value.trim(), purpose: f.purpose.value, type: f.type.value, price, area_name: f.area_name.value.trim(), address: f.address.value.trim(), bedrooms: +f.bedrooms.value || 0, bathrooms: +f.bathrooms.value || 0, size_sqm: size, floor: f.floor.value.trim() || null, finishing: f.finishing.value.trim() || null, payment_terms: f.payment_terms.value.trim() || null, status: f.status.value, description: f.description.value.trim(), featured: f.featured.checked, images: curImgs};
   busy = true; $('save').disabled = true;
   try{
     if(editing) await api('baytak_properties?id=eq.' + editing, {method:'PATCH', body: JSON.stringify(body), headers:{Prefer:'return=minimal'}});

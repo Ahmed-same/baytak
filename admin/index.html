@@ -38,6 +38,9 @@
  <label class="f">غرف النوم<input name="bedrooms" type="number" min="0" max="30" value="2"></label>
  <label class="f">الحمامات<input name="bathrooms" type="number" min="0" max="30" value="1"></label>
  <label class="f">المساحة (م²)<input name="size_sqm" type="number" min="1" required></label>
+ <label class="f">الدور<input name="floor" maxlength="40" placeholder="مثال: الخامس"></label>
+ <label class="f">التشطيب<input name="finishing" maxlength="60" placeholder="مثال: سوبر لوكس"></label>
+ <label class="f">طريقة الدفع<input name="payment_terms" maxlength="120" placeholder="مثال: مقدم 10% وتقسيط 7 سنين"></label>
  <label class="f">الحالة<select name="status"><option value="available">متاح (ظاهر في الموقع)</option><option value="sold">تم البيع / التأجير</option><option value="draft">مسودة (مخفي)</option></select></label>
  <label class="f full">الوصف<textarea name="description" rows="4" maxlength="3000"></textarea></label>
  <label class="f full" style="flex-direction:row;align-items:center;gap:8px"><input type="checkbox" name="featured" style="width:auto"> عقار مميز (يظهر في الصفحة الرئيسية)</label>
