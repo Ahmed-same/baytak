@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data: blob: https://tnzudztygcdvixctosel.supabase.co; connect-src 'self' https://tnzudztygcdvixctosel.supabase.co; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; script-src 'self'; object-src 'none'; base-uri 'self'">
+<title>لوحة التحكم | بيتك اللي نفسك فيه</title>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<main>
+<div id="login" class="adm-login panel" style="display:none">
+  <h1 style="color:var(--teal);margin-bottom:6px;font-size:1.5rem">لوحة تحكم الأدمن</h1><p style="color:var(--muted);margin-bottom:16px">سجّل دخولك لإدارة العقارات والرسائل.</p>
+  <form id="lf"><label class="f">الإيميل<input name="email" type="email" required autocomplete="username" dir="ltr"></label><label class="f">كلمة السر<input name="password" type="password" required autocomplete="current-password" dir="ltr"></label><button class="btn" type="submit">دخول</button><div class="msg" id="lmsg" role="alert"></div></form>
+</div>
+<div id="app" style="display:none">
+  <div class="adm-top"><div class="wrap"><strong>لوحة التحكم</strong><div><a class="btn sm ghost" style="color:#fff;border-color:#fff" href="../index.html" target="_blank" rel="noopener">عرض الموقع</a> <button class="btn sm" style="background:#1f4f4e" id="out" type="button">خروج</button></div></div></div>
+  <div class="wrap">
+    <div class="banner" id="banner" role="alert"></div>
+    <div class="tabs" role="tablist"><button id="t1" class="on" type="button">العقارات</button><button id="t2" type="button">الرسائل <span id="nmsg"></span></button><button id="t3" type="button">بيانات الشركة</button></div>
+    <div id="pv"><div class="toolbar"><h2 id="pcount" style="font-size:1.1rem"></h2><input id="psearch" placeholder="بحث في العقارات" aria-label="بحث"><button class="btn" id="add" type="button">+ إضافة عقار</button></div><div class="tw"><table><thead><tr><th scope="col">صورة</th><th scope="col">العنوان</th><th scope="col">النوع</th><th scope="col">السعر</th><th scope="col">الحالة</th><th scope="col"></th></tr></thead><tbody id="rows"></tbody></table></div></div>
+    <div id="iv" style="display:none"><div class="toolbar"><label><input type="checkbox" id="onlyNew" style="width:auto"> الجديد فقط</label></div><div class="tw"><table><thead><tr><th scope="col">التاريخ</th><th scope="col">الاسم</th><th scope="col">الموبايل</th><th scope="col">الرسالة</th><th scope="col">العقار</th><th scope="col">الحالة</th><th scope="col"></th></tr></thead><tbody id="irows"></tbody></table></div></div>
+    <div id="sv" style="display:none" class="panel" style="max-width:560px"><h2 style="color:var(--teal);margin-bottom:6px;font-size:1.2rem">بيانات التواصل</h2><p style="color:var(--muted);margin-bottom:14px">البيانات دي بتظهر في الموقع (الفوتر، زرار الاتصال والواتساب). سيب الخانة فاضية لو مش عايزها تظهر.</p>
+      <form id="sf" style="display:grid;gap:12px;max-width:520px"><label class="f">رقم الموبايل للاتصال<input name="phone" dir="ltr" inputmode="tel" placeholder="01012345678"></label><label class="f">رقم الواتساب (بكود الدولة بدون + أو صفر)<input name="whatsapp" dir="ltr" inputmode="tel" placeholder="201012345678"></label><label class="f">الإيميل<input name="email" type="email" dir="ltr"></label><label class="f">العنوان<input name="address"></label><button class="btn" type="submit">حفظ</button><div class="msg" id="smsg" role="status"></div></form></div>
+  </div>
+</div>
+</main>
+<div class="modal-bg" id="mb"><div class="modal" role="dialog" aria-modal="true" aria-labelledby="mt"><h2 id="mt" style="color:var(--teal);margin-bottom:14px;font-size:1.3rem">عقار</h2>
+<form id="pf">
+ <label class="f full">العنوان<input name="title" required maxlength="160"></label>
+ <label class="f">للبيع / للإيجار<select name="purpose"><option value="sale">للبيع</option><option value="rent">للإيجار</option></select></label>
+ <label class="f">نوع العقار<select name="type" id="ftype"></select></label>
+ <label class="f">السعر (ج.م، للإيجار شهري)<input name="price" type="number" min="1" required></label>
+ <label class="f">المنطقة<input name="area_name" list="alist" required maxlength="60"><datalist id="alist"></datalist></label>
+ <label class="f full">العنوان التفصيلي<input name="address" maxlength="160"></label>
+ <label class="f">غرف النوم<input name="bedrooms" type="number" min="0" max="30" value="2"></label>
+ <label class="f">الحمامات<input name="bathrooms" type="number" min="0" max="30" value="1"></label>
+ <label class="f">المساحة (م²)<input name="size_sqm" type="number" min="1" required></label>
+ <label class="f">الحالة<select name="status"><option value="available">متاح (ظاهر في الموقع)</option><option value="sold">تم البيع / التأجير</option><option value="draft">مسودة (مخفي)</option></select></label>
+ <label class="f full">الوصف<textarea name="description" rows="4" maxlength="3000"></textarea></label>
+ <label class="f full" style="flex-direction:row;align-items:center;gap:8px"><input type="checkbox" name="featured" style="width:auto"> عقار مميز (يظهر في الصفحة الرئيسية)</label>
+ <div class="full"><strong style="font-size:.9rem;color:var(--muted)">الصور (الأولى هي الغلاف، اضغط على صورة لتخليها الغلاف)</strong><div class="imgs" id="imgs" style="margin:8px 0"></div><input type="file" id="file" accept="image/jpeg,image/png,image/webp" multiple><div id="up" style="color:var(--muted);font-size:.85rem" role="status"></div></div>
+ <div class="full msg" id="pmsg" role="alert"></div>
+ <div class="full" style="display:flex;gap:10px"><button class="btn" id="save" type="submit">حفظ</button><button type="button" class="btn ghost" id="cancel">إلغاء</button></div>
+</form></div></div>
+<script src="../config.js"></script><script src="../data.js"></script><script src="../app.js"></script>
+<script src="admin.js"></script>
+</body></html>

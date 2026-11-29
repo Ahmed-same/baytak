@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>كل العقارات للبيع والإيجار | بيتك اللي نفسك فيه</title>
+<meta name="description" content="تصفح شقق وفيلات ودوبلكس للبيع والإيجار وفلتر حسب المنطقة والسعر وعدد الغرف.">
+<link rel="canonical" href="https://ahmed-same.github.io/baytak/properties.html">
+<meta name="theme-color" content="#2f6b6a"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data: https://tnzudztygcdvixctosel.supabase.co; connect-src 'self' https://tnzudztygcdvixctosel.supabase.co; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; script-src 'self' 'unsafe-inline'; object-src 'none'; base-uri 'self'">
+<link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="img/icon-192.png">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="site-header"></div>
+<main id="main">
+<div class="page-head"><div class="wrap"><h1>العقارات</h1><p style="color:var(--muted)" id="count" role="status" aria-live="polite"></p></div></div>
+<div class="wrap">
+<div class="filters">
+ <label class="f">بحث<input id="q" placeholder="اسم أو منطقة"></label>
+ <label class="f">النوع<select id="purpose"><option value="">الكل</option><option value="sale">للبيع</option><option value="rent">للإيجار</option></select></label>
+ <label class="f">نوع العقار<select id="type"><option value="">الكل</option></select></label>
+ <label class="f">المنطقة<select id="area"><option value="">كل المناطق</option></select></label>
+ <label class="f">غرف نوم<select id="beds"><option value="">أي عدد</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option></select></label>
+ <label class="f">أقصى سعر<input id="max" type="number" min="0"></label>
+ <label class="f">ترتيب<select id="sort"><option value="new">الأحدث</option><option value="lo">الأرخص</option><option value="hi">الأغلى</option></select></label>
+</div>
+<div class="grid" id="list"></div><div class="empty" id="empty" style="display:none">مفيش عقارات مطابقة. جرّب تغيّر الفلاتر.</div>
+</div>
+</main>
+<div id="site-footer"></div>
+<script src="config.js"></script><script src="data.js"></script><script src="app.js"></script>
+<script>
+Object.entries(TYPES).forEach(([k,v])=>type.insertAdjacentHTML('beforeend',`<option value="${esc(k)}">${esc(v)}</option>`));
+AREAS.forEach(a=>area.insertAdjacentHTML('beforeend',`<option>${esc(a)}</option>`));
+const qs=new URLSearchParams(location.search);
+['purpose','type','area','max'].forEach(k=>{if(qs.get(k))document.getElementById(k).value=qs.get(k)});if(qs.get('area')&&!area.value)area.insertAdjacentHTML('beforeend','<option>'+esc(qs.get('area'))+'</option>'),area.value=qs.get('area');
+let ALL=[];
+function draw(){
+ const v=id=>document.getElementById(id).value.trim();
+ let r=ALL.filter(p=>(!v('purpose')||p.purpose===v('purpose'))&&(!v('type')||p.type===v('type'))&&(!v('area')||p.area_name===v('area'))&&(!v('beds')||(p.bedrooms||0)>=+v('beds'))&&(!v('max')||p.price<=+v('max'))&&(!v('q')||norm(p.title+' '+p.area_name+' '+(p.address||'')+' '+(TYPES[p.type]||'')).includes(norm(v('q')))));
+ if(v('sort')==='lo')r.sort((a,b)=>a.price-b.price);if(v('sort')==='hi')r.sort((a,b)=>b.price-a.price);
+ list.innerHTML=r.map(card).join('');empty.style.display=r.length?'none':'block';count.textContent=num(r.length)+' عقار';
+}
+document.querySelectorAll('.filters input,.filters select').forEach(e=>e.addEventListener('input',draw));
+function boot(){list.innerHTML='<div class="empty">جاري التحميل...</div>';loadProps().then(l=>{ALL=l;draw()}).catch(()=>errBox(list,boot));}
+boot();
+if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js');
+</script>
+</body></html>
