@@ -63,6 +63,11 @@ $('sf').addEventListener('submit', e => { e.preventDefault(); guard(async () => 
   await api('baytak_settings?id=eq.1', {method:'PATCH', body: JSON.stringify({phone: f.phone.value.trim(), whatsapp: wa, email: f.email.value.trim(), address: f.address.value.trim()}), headers:{Prefer:'return=minimal'}});
   m.className = 'msg ok'; m.textContent = 'تم الحفظ. التغيير بيظهر في الموقع فوراً.'; })(); });
 const stored = u => { const m = /\/storage\/v1\/object\/public\/baytak-images\/([^?]+)$/.exec(u || ''); return m && m[1]; };
+$('pf').addEventListener('submit', e => { e.preventDefault(); guard(async () => {
+  const f = e.target, m = $('pmsg'); const t = await token();
+  const r = await fetch(CFG.url + '/auth/v1/user', {method:'PUT', headers: sbHeaders(t), body: JSON.stringify({password: f.np.value})});
+  if(!r.ok){ m.className = 'msg err'; m.textContent = 'مقدرتش أغيّر كلمة السر. جرب كلمة أطول.'; return; }
+  f.reset(); m.className = 'msg ok'; m.textContent = 'تم تغيير كلمة السر.'; })(); });
 async function delImgs(urls, selfId){ const t = await token(); const used = new Set(PROPS.filter(p => String(p.id) !== String(selfId)).flatMap(p => p.images || [])); for(const u of urls){ if(used.has(u)) continue; const n = stored(u); if(n) await fetch(CFG.url + '/storage/v1/object/baytak-images/' + n, {method:'DELETE', headers:{apikey:CFG.key, Authorization:'Bearer ' + t}}).catch(() => {}); } }
 function drawImgs(){
   $('imgs').innerHTML = curImgs.map((u, i) => `<div class="im"><img src="${esc(img(u))}" alt="صورة ${i + 1}" data-m="${i}" style="cursor:pointer">${i === 0 ? '<em>غلاف</em>' : ''}<button type="button" data-r="${i}" aria-label="حذف الصورة">×</button></div>`).join('');
