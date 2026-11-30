@@ -3,7 +3,7 @@ const IC = {"bed": "<svg viewBox=\"0 0 24 24\" width=\"1em\" height=\"1em\" fill
 const COLS = 'id,title,purpose,type,price,area_name,address,bedrooms,bathrooms,size_sqm,floor,finishing,payment_terms,featured,status,images,created_at';
 const img = p => !p ? ROOT + 'img/living1.jpg' : (/^https?:/.test(p) ? p : ROOT + p);
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const num = n => Number(n).toLocaleString('ar-EG');
+const num = n => Number(n).toLocaleString(window.LANG==='en'?'en-US':'ar-EG');
 const norm = s => String(s || '').toLowerCase().replace(/[\u064B-\u0652\u0640]/g, '').replace(/[أإآ]/g, 'ا').replace(/ة/g, 'ه').replace(/ى/g, 'ي').replace(/\s+/g, ' ').trim();
 function priceHtml(p){ return p.purpose === 'rent' ? `${num(p.price)} ج.م <small>/ شهر</small>` : `${num(p.price)} ج.م`; }
 function sbHeaders(token){ return {apikey: CFG.key, Authorization: 'Bearer ' + (token || CFG.key), 'Content-Type': 'application/json'}; }
@@ -53,7 +53,7 @@ function initNav(){
   document.querySelectorAll('.menu a').forEach(a => { if(a.getAttribute('href').split('#')[0] === here && !a.getAttribute('href').includes('#')) a.classList.add('active'); });
 }
 async function sendInquiry(form, propertyId){
-  const msg = form.querySelector('.msg'), btn = form.querySelector('button[type=submit], button:not([type])');
+  await loadSettings(); const msg = form.querySelector('.msg'), btn = form.querySelector('button[type=submit], button:not([type])');
   const d = Object.fromEntries(new FormData(form));
   const show = (c, t) => { msg.className = 'msg ' + c; msg.textContent = t; };
   if(d.website){ show('ok', 'وصلتنا رسالتك.'); return; }
@@ -65,13 +65,14 @@ async function sendInquiry(form, propertyId){
   try{
     const r = await fetch(CFG.url + '/rest/v1/baytak_inquiries', {method:'POST', headers:{...sbHeaders(), Prefer:'return=minimal'}, body: JSON.stringify({name:d.name.trim().slice(0,100), phone, message:(d.message||'').slice(0,1000), property_id: propertyId || null})});
     if(!r.ok) throw new Error(r.status);
+    if(CFG.email){ try{ fetch('https://formsubmit.co/ajax/' + encodeURIComponent(CFG.email), {method:'POST', headers:{'Content-Type':'application/json', Accept:'application/json'}, body: JSON.stringify({_subject:'رسالة جديدة من موقع ' + CFG.brand, _template:'table', _captcha:'false', الاسم:d.name.trim().slice(0,100), الموبايل:phone, الرسالة:(d.message||'').slice(0,1000), العقار: propertyId ? CFG.site + 'property.html?id=' + propertyId : 'استفسار عام'})}).catch(()=>{}); }catch(_){} }
     show('ok', 'وصلتنا رسالتك، هنتواصل معاك في أقرب وقت.'); form.reset(); form._t = Date.now();
   }catch(e){ show('err', 'حصلت مشكلة في الإرسال، جرّب تاني بعد شوية.'); }
   btn.disabled = false;
 }
 function watchForms(){ document.querySelectorAll('form[data-inq]').forEach(f => { f._t = Date.now(); }); }
 function headerHtml(){ return `<a class="skip" href="#main">تخطي للمحتوى</a><header class="nav"><div class="wrap"><a class="logo" href="${ROOT}index.html"><span class="mark">${IC.home}</span>${CFG.brand}</a>
-<nav class="menu" id="menu" aria-label="القائمة الرئيسية"><a href="${ROOT}index.html">الرئيسية</a><a href="${ROOT}properties.html">العقارات</a><a href="${ROOT}index.html#services">خدماتنا</a><a href="${ROOT}index.html#about">عن الشركة</a><a href="${ROOT}index.html#contact">تواصل معنا</a></nav><button class="menu-toggle" aria-label="القائمة" aria-expanded="false" aria-controls="menu">☰</button></div></header>`; }
+<nav class="menu" id="menu" aria-label="القائمة الرئيسية"><a href="${ROOT}index.html">الرئيسية</a><a href="${ROOT}properties.html">العقارات</a><a href="${ROOT}index.html#services">خدماتنا</a><a href="${ROOT}index.html#about">عن الشركة</a><a href="${ROOT}index.html#contact">تواصل معنا</a></nav><button type="button" class="langbtn" onclick="setLang(window.LANG==='en'?'ar':'en')">${window.LANG==='en'?'عربي':'EN'}</button><button class="menu-toggle" aria-label="القائمة" aria-expanded="false" aria-controls="menu">☰</button></div></header>`; }
 function footerHtml(){ return `<footer><div class="wrap"><div class="cols"><div><h4>${CFG.brand}</h4><p>شركة عقارات بتساعدك تلاقي بيتك المناسب، بيع وإيجار وتسويق عقاري بأمانة ووضوح.</p></div>
 <div><h4>روابط</h4><a href="${ROOT}properties.html">كل العقارات</a><a href="${ROOT}index.html#services">خدماتنا</a><a href="${ROOT}index.html#contact">تواصل معنا</a></div>
 <div><h4>تواصل</h4><a data-phone href="#" dir="ltr"></a><a data-wa href="#" target="_blank" rel="noopener">واتساب</a><a data-email href="#"></a><span data-addr>القاهرة، مصر</span></div></div>
@@ -85,3 +86,5 @@ document.addEventListener('DOMContentLoaded', () => {
 });
 
 window.addEventListener('error', e => { try{ if(!document.querySelector('header.nav') && !document.getElementById('lg')){ const d=document.createElement('div'); d.id='lg'; d.style.cssText='padding:40px 20px;text-align:center;font-family:sans-serif'; d.innerHTML='<p>حصلت مشكلة في التحميل.</p><p><button onclick="(async()=>{try{const k=await caches.keys();await Promise.all(k.map(x=>caches.delete(x)));const r=await navigator.serviceWorker.getRegistrations();await Promise.all(r.map(x=>x.unregister()))}catch(_){}location.reload()})()" style="padding:10px 22px;border-radius:12px;border:0;background:#2f6b6a;color:#fff;font-size:1rem">إعادة المحاولة</button></p>'; document.body.appendChild(d);} }catch(_){} });
+
+(function(){ if(location.pathname.includes('/admin/')) return; const b=document.createElement('div'); b.className='demobar'; b.textContent='نسخة تجريبية من موقع عقارات جاهز للتخصيص باسم وبيانات شركتك'; document.body.insertBefore(b, document.body.firstChild); })();

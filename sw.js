@@ -1,4 +1,4 @@
-const V='baytak-v6',CORE=['./','index.html','properties.html','property.html','style.css','app.js','config.js','data.js','manifest.webmanifest'];
+const V='baytak-v9',CORE=['./','index.html','properties.html','property.html','style.css','i18n.js','app.js','config.js','data.js','manifest.webmanifest'];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(V).then(c=>Promise.allSettled(CORE.map(u=>c.add(u)))));self.skipWaiting()});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x!==V).map(x=>caches.delete(x)))));self.clients.claim()});
 self.addEventListener('fetch',e=>{const r=e.request,u=new URL(r.url);
